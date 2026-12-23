@@ -1,0 +1,76 @@
+@import "tailwindcss";
+
+/* Design tokens. Brand colours: Manual de Marca p.4. Neutrals: documented complement. */
+@theme {
+  --color-brand-brown: #734226;
+  --color-brand-brown-dark: #5a331d;
+  --color-brand-coral: #f26a4b;
+  --color-brand-turquoise: #7ed0d9;
+  --color-brand-green: #9ebf56;
+  --color-brand-orange: #f2a74b;
+  --color-canvas: #faf8f5;
+  --color-surface: #ffffff;
+  --color-line: #e8e2dc;
+  --color-ink: #2b2220;
+  --color-muted: #6f625b;
+  --color-danger: #a8321a;
+  --font-sans: "Poppins", ui-sans-serif, system-ui, sans-serif;
+  --radius-card: 0.875rem;
+  --radius-field: 0.625rem;
+}
+
+@layer base {
+  body { @apply bg-canvas font-sans text-ink antialiased; font-size: 0.9375rem; line-height: 1.6; }
+  h1, h2, h3 { @apply text-brand-brown; line-height: 1.25; text-wrap: balance; }
+  h1 { @apply text-2xl font-semibold sm:text-3xl; }
+  h2 { @apply text-lg font-semibold; }
+  h3 { @apply text-base font-semibold; }
+  :focus-visible { outline: 3px solid var(--color-brand-brown); outline-offset: 2px; }
+}
+
+@layer components {
+  .btn { @apply inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-field border border-transparent px-5 py-2 text-sm font-medium transition-colors duration-150 disabled:cursor-not-allowed disabled:opacity-60; }
+  .btn-primary { @apply bg-brand-brown text-white hover:bg-brand-brown-dark; }
+  .btn-secondary { @apply border-line bg-surface text-brand-brown hover:border-brand-brown; }
+  .btn-ghost { @apply text-brand-brown hover:bg-brand-brown/8; }
+  .btn-danger { @apply border-danger/30 bg-surface text-danger hover:bg-danger/8; }
+  .btn-sm { @apply min-h-9 px-3 py-1 text-[0.8125rem]; }
+  .field { @apply block w-full min-h-11 rounded-field border border-line bg-surface px-3 py-2 text-base text-ink placeholder:text-muted/70 focus:border-brand-brown sm:text-sm; }
+  .field[aria-invalid="true"] { @apply border-danger; }
+  .label { @apply mb-1 block text-sm font-medium; }
+  .hint { @apply mt-1 text-xs text-muted; }
+  .error { @apply mt-1 text-xs font-medium text-danger; }
+  .card { @apply rounded-card border border-line bg-surface p-5 sm:p-6; }
+  .section-title { @apply border-l-4 border-brand-turquoise pl-3; }
+  .badge { @apply inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-xs font-medium whitespace-nowrap text-ink; }
+  .link { @apply text-brand-brown underline underline-offset-4; }
+  .table { @apply w-full text-left text-[0.8125rem]; }
+  .table th { @apply border-b border-line px-3 py-2 font-medium text-muted whitespace-nowrap; }
+  .table td { @apply border-b border-line px-3 py-3 align-top; }
+}
+
+/* Four-colour bar from the brandbook */
+.brand-bar { height: 4px; background: linear-gradient(90deg, #f26a4b 0 25%, #7ed0d9 25% 50%, #9ebf56 50% 75%, #f2a74b 75%); }
+
+/* ---------- Institutional opening (CSS only, ~2.9 s) ---------- */
+.intro { position: fixed; inset: 0; z-index: 50; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 1.25rem; padding: 1.5rem; background: var(--color-canvas); text-align: center; cursor: pointer; border: 0; width: 100%;
+  animation: intro-out 0.45s ease 2.45s forwards; }
+html[data-intro="seen"] .intro { display: none; }
+.intro-logo { width: min(15rem, 60vw); height: auto; opacity: 0; animation: rise 0.8s ease 0.15s forwards; }
+.intro-title { font-size: clamp(1.1rem, 4.5vw, 1.5rem); font-weight: 500; color: var(--color-brand-brown);
+  clip-path: inset(0 100% 0 0); animation: reveal 0.8s ease 0.75s forwards; }
+.intro-bar { width: 12rem; transform: scaleX(0); transform-origin: left; animation: grow 0.7s ease 1.2s forwards; }
+.intro-credit { position: absolute; bottom: 2rem; font-size: 0.75rem; color: var(--color-muted); opacity: 0; animation: appear 0.6s ease 1.5s forwards; }
+@keyframes rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+@keyframes reveal { to { clip-path: inset(0 0 0 0); } }
+@keyframes grow { to { transform: scaleX(1); } }
+@keyframes appear { to { opacity: 1; } }
+@keyframes intro-out { to { opacity: 0; visibility: hidden; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .intro { animation: intro-hide 0s linear 1.2s forwards; }
+  .intro-logo, .intro-title, .intro-bar, .intro-credit { animation: none; opacity: 1; clip-path: none; transform: none; }
+  *, *::before, *::after { transition-duration: 0.01ms !important; }
+}
+@keyframes intro-hide { to { visibility: hidden; } }
